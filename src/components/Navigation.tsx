@@ -41,8 +41,8 @@ const Navigation = () => {
         <div className="flex items-center justify-between h-16">
           <Link to="/" className="font-bold text-xl text-primary">ResearchAI</Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          {/* Desktop Navigation - Centered */}
+          <nav className="hidden md:flex items-center space-x-8 absolute left-1/2 transform -translate-x-1/2">
             {navLinks.map((link) => (
               link.isHash ? (
                 <button
@@ -62,6 +62,13 @@ const Navigation = () => {
                 </Link>
               )
             ))}
+          </nav>
+
+          {/* Desktop CTA Buttons - Right Aligned */}
+          <div className="hidden md:flex items-center gap-4">
+            <Link to="/sign-in" className="text-foreground hover:text-primary transition-colors">
+              Sign In
+            </Link>
             <Button onClick={() => handleNavClick("#cta")}>Get Started</Button>
           </div>
 
