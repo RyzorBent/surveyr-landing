@@ -60,6 +60,24 @@ const Hero = () => {
               <span>89% response rate</span>
             </div>
           </div>
+
+          {/* Logo Section with Parallax */}
+          <div className="pt-16 pb-8">
+            <div className="overflow-hidden">
+              <div className="flex items-center gap-12 animate-scroll-logos">
+                {[...Array(8)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="flex-shrink-0 w-32 h-16 bg-background/20 backdrop-blur-sm rounded-lg flex items-center justify-center grayscale opacity-70 hover:opacity-100 transition-opacity duration-300"
+                  >
+                    <div className="text-primary-foreground/80 font-bold text-sm">
+                      LOGO {i + 1}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
