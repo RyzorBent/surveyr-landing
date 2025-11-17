@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -15,11 +16,12 @@ const Navigation = () => {
   }, []);
 
   const navLinks = [
-    { label: "Features", href: "#features" },
-    { label: "How it works", href: "#how-it-works" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "Integrations", href: "#integrations" },
-    { label: "FAQ", href: "#faq" },
+    { label: "Features", href: "#features", isHash: true },
+    { label: "How it works", href: "#how-it-works", isHash: true },
+    { label: "Pricing", href: "#pricing", isHash: true },
+    { label: "Integrations", href: "#integrations", isHash: true },
+    { label: "FAQ", href: "#faq", isHash: true },
+    { label: "Blog", href: "/blogs", isHash: false },
   ];
 
   const handleNavClick = (href: string) => {
@@ -38,18 +40,28 @@ const Navigation = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          <div className="font-bold text-xl text-primary">ResearchAI</div>
+          <Link to="/" className="font-bold text-xl text-primary">ResearchAI</Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className="text-foreground hover:text-primary transition-colors"
-              >
-                {link.label}
-              </button>
+              link.isHash ? (
+                <button
+                  key={link.href}
+                  onClick={() => handleNavClick(link.href)}
+                  className="text-foreground hover:text-primary transition-colors"
+                >
+                  {link.label}
+                </button>
+              ) : (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className="text-foreground hover:text-primary transition-colors"
+                >
+                  {link.label}
+                </Link>
+              )
             ))}
             <Button onClick={() => handleNavClick("#cta")}>Get Started</Button>
           </div>
@@ -69,13 +81,24 @@ const Navigation = () => {
         <div className="md:hidden bg-background border-t border-border">
           <div className="container mx-auto px-4 py-4 space-y-4">
             {navLinks.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className="block w-full text-left text-foreground hover:text-primary transition-colors"
-              >
-                {link.label}
-              </button>
+              link.isHash ? (
+                <button
+                  key={link.href}
+                  onClick={() => handleNavClick(link.href)}
+                  className="block w-full text-left text-foreground hover:text-primary transition-colors"
+                >
+                  {link.label}
+                </button>
+              ) : (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block w-full text-left text-foreground hover:text-primary transition-colors"
+                >
+                  {link.label}
+                </Link>
+              )
             ))}
             <Button className="w-full" onClick={() => handleNavClick("#cta")}>
               Get Started
