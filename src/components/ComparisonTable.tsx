@@ -67,7 +67,7 @@ const ComparisonTable = () => {
                 </TableHead>
                 <TableHead className="font-bold text-muted-foreground">
                   <div className="flex items-center gap-2">
-                    <X className="w-5 h-5 text-destructive" />
+                    <X className="w-5 h-5 text-muted-foreground" />
                     Email Research
                   </div>
                 </TableHead>
@@ -90,7 +90,7 @@ const ComparisonTable = () => {
                   </TableCell>
                   <TableCell className="text-muted-foreground">
                     <div className="flex items-start gap-2">
-                      <X className="w-5 h-5 text-destructive mt-0.5 flex-shrink-0" />
+                      <X className="w-5 h-5 text-muted-foreground mt-0.5 flex-shrink-0" />
                       <span>{item.email}</span>
                     </div>
                   </TableCell>
