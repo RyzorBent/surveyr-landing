@@ -38,8 +38,6 @@ const Hero = () => {
             </Button>
             <Button 
               size="lg" 
-              variant="outline" 
-              className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10"
               onClick={() => handleCTAClick("#try")}
             >
               See the demo
