@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import SocialProof from "@/components/SocialProof";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
-import Templates from "@/components/Templates";
+import ComparisonTable from "@/components/ComparisonTable";
 import Integrations from "@/components/Integrations";
 import Pricing from "@/components/Pricing";
 import Testimonials from "@/components/Testimonials";
@@ -20,7 +20,7 @@ const Index = () => {
         
         <Features />
         <HowItWorks />
-        <Templates />
+        <ComparisonTable />
         <Integrations />
         <Pricing />
         <Testimonials />
