@@ -19,8 +19,7 @@ const Navigation = () => {
     { label: "Features", href: "#features", isHash: true },
     { label: "How it works", href: "#how-it-works", isHash: true },
     { label: "Pricing", href: "#pricing", isHash: true },
-    { label: "Integrations", href: "#integrations", isHash: true },
-    { label: "FAQ", href: "#faq", isHash: true },
+    { label: "Use Cases", href: "/use-cases", isHash: false },
     { label: "Blog", href: "/blogs", isHash: false },
   ];
 
