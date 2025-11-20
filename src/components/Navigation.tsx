@@ -3,6 +3,9 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
+
+const DASHBOARD_LINK = 'https://surveyr-migration.onrender.com';
+
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -66,7 +69,7 @@ const Navigation = () => {
 
           {/* Desktop CTA Buttons - Right Aligned */}
           <div className="hidden md:flex items-center gap-4">
-            <Link to="/sign-in" className="text-foreground hover:text-primary transition-colors">
+            <Link to={DASHBOARD_LINK + '/signin'} className="text-foreground hover:text-primary transition-colors">
               Sign In
             </Link>
             <Button onClick={() => handleNavClick("#cta")}>Get Started</Button>
