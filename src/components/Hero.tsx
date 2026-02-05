@@ -24,7 +24,7 @@ const Hero = () => {
             </h1>
 
             <p className="text-body text-muted-foreground max-w-lg">
-              ResearchAI turns WhatsApp conversations into structured insights — with response rates email can't touch.
+              Surveyr turns WhatsApp conversations into structured insights — with response rates email can't touch.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">

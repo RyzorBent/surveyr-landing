@@ -8,8 +8,8 @@ import {
 const FAQ = () => {
   const faqs = [
     {
-      question: "How does ResearchAI work?",
-      answer: "ResearchAI uses WhatsApp as the primary channel for conducting AI-powered interviews and diary studies. Simply define your research questions, invite participants via WhatsApp link or SMS, and our AI guides natural conversations with intelligent follow-ups. All responses are automatically analyzed to extract themes, sentiment, and actionable insights."
+      question: "How does Surveyr work?",
+      answer: "Surveyr uses WhatsApp as the primary channel for conducting AI-powered interviews and diary studies. Simply define your research questions, invite participants via WhatsApp link or SMS, and our AI guides natural conversations with intelligent follow-ups. All responses are automatically analyzed to extract themes, sentiment, and actionable insights."
     },
     {
       question: "Why conduct research through WhatsApp?",
@@ -21,7 +21,7 @@ const FAQ = () => {
     },
     {
       question: "What types of questions can I ask?",
-      answer: "ResearchAI supports open-ended questions, multiple choice, rating scales, image-based questions, and voice note responses. Our AI adapts the conversation flow based on participant answers, enabling branching logic and deep-dive follow-ups without manual intervention."
+      answer: "Surveyr supports open-ended questions, multiple choice, rating scales, image-based questions, and voice note responses. Our AI adapts the conversation flow based on participant answers, enabling branching logic and deep-dive follow-ups without manual intervention."
     },
     {
       question: "How do you recruit research participants?",

@@ -26,7 +26,7 @@ const Footer = () => {
       <div className="container mx-auto">
         <div className="flex flex-col items-center gap-6">
           <Link to="/" className="font-semibold text-lg text-foreground">
-            ResearchAI
+            Surveyr
           </Link>
           
           <nav className="flex flex-wrap justify-center gap-8">
@@ -52,7 +52,7 @@ const Footer = () => {
           </nav>
           
           <p className="text-small text-muted-foreground">
-            © {currentYear} ResearchAI. All rights reserved.
+            © {currentYear} Surveyr. All rights reserved.
           </p>
         </div>
       </div>
