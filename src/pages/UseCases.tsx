@@ -44,20 +44,23 @@ const useCases = [
 
 const UseCases = () => {
   return (
-    <div className="min-h-screen" style={{ fontFamily: 'Roboto, sans-serif' }}>
+    <div className="min-h-screen bg-background">
       <Navigation />
       <main className="pt-24 pb-16">
         <div className="container mx-auto px-4">
-          <header className="text-center mb-16 animate-fade-in">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+          <header className="text-center mb-16 animate-fade-in-up">
+            <p className="text-muted-foreground text-body mb-4">
+              Explore our solutions
+            </p>
+            <h1 className="text-hero-mobile md:text-hero text-foreground mb-4">
               Use Cases
             </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Discover how different industries leverage our WhatsApp-based platform to transform their communication and engagement
+            <p className="text-body text-muted-foreground max-w-xl mx-auto">
+              Discover how different industries leverage our WhatsApp-based platform to transform their communication and engagement.
             </p>
           </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {useCases.map((useCase, index) => (
               <article 
                 key={useCase.id}

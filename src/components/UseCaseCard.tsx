@@ -11,16 +11,16 @@ interface UseCaseCardProps {
 
 const UseCaseCard = ({ id, title, description, Icon }: UseCaseCardProps) => {
   return (
-    <Link to={`/use-cases/${id}`} className="block h-full">
-      <Card className="h-full hover:shadow-hover transition-all duration-300 cursor-pointer hover-scale">
-        <CardHeader className="flex flex-col items-center text-center pt-8">
-          <div className="w-16 h-16 mb-4 flex items-center justify-center">
-            <Icon className="w-16 h-16 text-primary" strokeWidth={1.5} />
+    <Link to={`/use-cases/${id}`} className="block h-full group">
+      <Card className="h-full bg-card border-0 shadow-card rounded-card hover-lift">
+        <CardHeader className="flex flex-col items-center text-center pt-8 pb-4">
+          <div className="w-14 h-14 rounded-xl bg-primary-muted flex items-center justify-center mb-4 group-hover:bg-primary/10 transition-colors duration-300">
+            <Icon className="w-7 h-7 text-primary" strokeWidth={1.5} />
           </div>
-          <h3 className="text-2xl font-semibold text-foreground">{title}</h3>
+          <h3 className="text-h3 font-medium text-foreground group-hover:text-primary transition-colors duration-300">{title}</h3>
         </CardHeader>
         <CardContent className="text-center pb-8">
-          <p className="text-muted-foreground leading-relaxed">{description}</p>
+          <p className="text-body text-muted-foreground">{description}</p>
         </CardContent>
       </Card>
     </Link>
