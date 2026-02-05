@@ -98,34 +98,40 @@ const Pricing = () => {
         </div>
 
         {/* Calculator */}
-        <div className="mt-16 max-w-md mx-auto">
+        <div className="mt-12">
           <Card className="bg-accent-soft/30 border-0 shadow-card rounded-card">
-            <CardHeader className="text-center pb-2">
-              <div className="w-10 h-10 rounded-lg bg-primary-muted flex items-center justify-center mx-auto mb-3">
-                <Calculator className="w-5 h-5 text-primary" strokeWidth={1.5} />
-              </div>
-              <CardTitle className="text-h3 font-medium">Calculate Your Project Cost</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6 pt-4">
-              <div>
-                <label className="text-small font-medium text-muted-foreground mb-2 block">
-                  Number of respondents
-                </label>
-                <Input 
-                  type="number" 
-                  value={respondents}
-                  onChange={(e) => setRespondents(Math.max(1, Number(e.target.value)))}
-                  min="1"
-                  className="text-body h-12 rounded-button border-border bg-card"
-                />
-              </div>
-              <div className="flex items-center justify-between p-4 rounded-button bg-background">
-                <span className="text-body text-muted-foreground">
-                  {respondents} respondents × $8
-                </span>
-                <span className="text-h3 text-primary font-semibold">
-                  ${respondents * 8}
-                </span>
+            <CardContent className="p-6 md:p-8">
+              <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
+                <div className="flex items-center gap-4 md:flex-shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-primary-muted flex items-center justify-center">
+                    <Calculator className="w-5 h-5 text-primary" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="text-h3 font-medium text-foreground">Calculate Your Project Cost</h3>
+                </div>
+                
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 flex-1">
+                  <div className="flex items-center gap-3 flex-1">
+                    <label className="text-small font-medium text-muted-foreground whitespace-nowrap">
+                      Respondents
+                    </label>
+                    <Input 
+                      type="number" 
+                      value={respondents}
+                      onChange={(e) => setRespondents(Math.max(1, Number(e.target.value)))}
+                      min="1"
+                      className="text-body h-11 rounded-button border-border bg-card w-24"
+                    />
+                  </div>
+                  
+                  <div className="flex items-center justify-between sm:justify-end gap-4 p-4 sm:p-0 rounded-button bg-background sm:bg-transparent flex-1 sm:flex-none">
+                    <span className="text-body text-muted-foreground">
+                      {respondents} × $8 =
+                    </span>
+                    <span className="text-h3 text-primary font-semibold">
+                      ${respondents * 8}
+                    </span>
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
