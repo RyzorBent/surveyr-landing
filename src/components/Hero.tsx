@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Shield, Lock, TrendingUp } from "lucide-react";
 
@@ -11,68 +10,100 @@ const Hero = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-hero pt-24 pb-16 px-4">
-      <div className="container mx-auto text-center">
-        <div className="animate-fade-in space-y-8 max-w-4xl mx-auto">
-          <Badge variant="secondary" className="text-base px-4 py-2">
-            New • WhatsApp-powered research
-          </Badge>
+    <section className="min-h-screen flex items-center pt-16 pb-20 px-4 bg-background">
+      <div className="container mx-auto">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left Column - Copy */}
+          <div className="space-y-8 animate-fade-in-up">
+            <p className="text-muted-foreground text-body">
+              Research, reimagined for real conversations
+            </p>
 
-          <h1 className="text-4xl md:text-6xl font-bold text-primary-foreground leading-tight">
-            Gain Deeper Insights with WhatsApp-Powered AI Research
-          </h1>
+            <h1 className="text-hero-mobile md:text-hero text-foreground">
+              Understand people where they already talk
+            </h1>
 
-          <p className="text-lg md:text-xl text-primary-foreground/90 max-w-3xl mx-auto">
-            Unlock authentic user insights through WhatsApp AI interviews and digital diary studies. 
-            Achieve significantly higher response rates compared to email, with AI-assisted analysis 
-            tailored for African and emerging markets.
-          </p>
+            <p className="text-body text-muted-foreground max-w-lg">
+              ResearchAI turns WhatsApp conversations into structured insights — with response rates email can't touch.
+            </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button 
-              size="lg" 
-              className="bg-background text-primary hover:bg-background/90 font-semibold"
-              onClick={() => handleCTAClick("#cta")}
-            >
-              Get Started
-            </Button>
-            <Button 
-              size="lg" 
-              onClick={() => handleCTAClick("#try")}
-            >
-              See the demo
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button 
+                size="lg"
+                className="rounded-button px-8"
+                onClick={() => handleCTAClick("#cta")}
+              >
+                Start a study
+              </Button>
+              <Button 
+                size="lg"
+                variant="ghost"
+                className="rounded-button border border-border hover:bg-primary-muted"
+                onClick={() => handleCTAClick("#how-it-works")}
+              >
+                See how it works
+              </Button>
+            </div>
+
+            {/* Stats Row */}
+            <div className="flex flex-wrap items-center gap-6 pt-4 text-small text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <TrendingUp className="w-4 h-4" />
+                <span>89% response rate</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Shield className="w-4 h-4" />
+                <span>POPIA compliant</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Lock className="w-4 h-4" />
+                <span>Secure by design</span>
+              </div>
+            </div>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-6 pt-8">
-            <div className="flex items-center gap-2 text-primary-foreground">
-              <Shield className="w-5 h-5" />
-              <span>POPIA compliant</span>
-            </div>
-            <div className="flex items-center gap-2 text-primary-foreground">
-              <Lock className="w-5 h-5" />
-              <span>Secure data</span>
-            </div>
-            <div className="flex items-center gap-2 text-primary-foreground">
-              <TrendingUp className="w-5 h-5" />
-              <span>89% response rate</span>
-            </div>
-          </div>
-
-          {/* Logo Section with Parallax */}
-          <div className="pt-16 pb-8">
-            <div className="overflow-hidden">
-              <div className="flex items-center gap-12 animate-scroll-logos">
-                {[...Array(8)].map((_, i) => (
-                  <div
-                    key={i}
-                    className="flex-shrink-0 w-32 h-16 bg-background/20 backdrop-blur-sm rounded-lg flex items-center justify-center grayscale opacity-70 hover:opacity-100 transition-opacity duration-300"
-                  >
-                    <div className="text-primary-foreground/80 font-bold text-sm">
-                      LOGO {i + 1}
+          {/* Right Column - Abstract UI */}
+          <div className="relative animate-fade-in" style={{ animationDelay: '0.2s' }}>
+            <div className="relative">
+              {/* Main Glass Card */}
+              <div className="glass-card p-8 space-y-6">
+                {/* Fake message bubbles */}
+                <div className="space-y-4">
+                  <div className="flex justify-end">
+                    <div className="bg-primary/10 rounded-2xl rounded-tr-md px-4 py-3 max-w-[80%]">
+                      <p className="text-small text-foreground">What made you choose this product?</p>
                     </div>
                   </div>
-                ))}
+                  <div className="flex justify-start">
+                    <div className="bg-muted rounded-2xl rounded-tl-md px-4 py-3 max-w-[80%]">
+                      <p className="text-small text-muted-foreground">The simplicity honestly. I tried others but they were too complicated.</p>
+                    </div>
+                  </div>
+                  <div className="flex justify-end">
+                    <div className="bg-primary/10 rounded-2xl rounded-tr-md px-4 py-3 max-w-[80%]">
+                      <p className="text-small text-foreground">Can you tell me more about that experience?</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Typing indicator */}
+                <div className="flex items-center gap-1 pl-2">
+                  <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                  <div className="w-2 h-2 rounded-full bg-accent animate-pulse" style={{ animationDelay: '0.2s' }} />
+                  <div className="w-2 h-2 rounded-full bg-accent animate-pulse" style={{ animationDelay: '0.4s' }} />
+                </div>
+              </div>
+
+              {/* Floating insight card */}
+              <div className="absolute -bottom-6 -left-6 glass-card p-4 shadow-hover max-w-[200px]">
+                <p className="text-small font-medium text-foreground">Theme detected</p>
+                <p className="text-small text-muted-foreground mt-1">Simplicity preference</p>
+              </div>
+
+              {/* Floating stats card */}
+              <div className="absolute -top-4 -right-4 glass-card p-4 shadow-hover">
+                <p className="text-small font-medium text-foreground">Response rate</p>
+                <p className="text-h3 text-primary mt-1">89%</p>
               </div>
             </div>
           </div>
