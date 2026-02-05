@@ -28,6 +28,11 @@ const Features = () => {
   return (
     <section id="features" className="py-24 px-4 bg-background scroll-mt-16">
       <div className="container mx-auto max-w-5xl">
+        <div className="text-center mb-16">
+          <h2 className="text-h2 text-foreground">
+            What makes ResearchAI different
+          </h2>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {features.map((feature, index) => (
             <Card 
