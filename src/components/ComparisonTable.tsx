@@ -1,4 +1,3 @@
-import { Check, X } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -11,65 +10,51 @@ import {
 const ComparisonTable = () => {
   const comparisons = [
     {
-      metric: "Response Rates",
-      whatsapp: "89% average response rate",
-      email: "12% average response rate",
-      whatsappGood: true,
+      metric: "Response rates",
+      whatsapp: "89% average",
+      email: "12% average",
     },
     {
-      metric: "User Engagement",
-      whatsapp: "Real-time conversations, natural flow",
-      email: "Delayed responses, formal barriers",
-      whatsappGood: true,
+      metric: "User engagement",
+      whatsapp: "Real-time, natural flow",
+      email: "Delayed, formal",
     },
     {
-      metric: "Platform Familiarity",
-      whatsapp: "Daily-use app, comfortable for users",
-      email: "Often ignored, inbox overload",
-      whatsappGood: true,
+      metric: "Platform familiarity",
+      whatsapp: "Daily-use app",
+      email: "Often ignored",
     },
     {
-      metric: "Study Completion",
-      whatsapp: "94% completion rate for diary studies",
-      email: "31% completion rate typical",
-      whatsappGood: true,
+      metric: "Study completion",
+      whatsapp: "94% completion",
+      email: "31% completion",
     },
     {
-      metric: "Insight Quality",
-      whatsapp: "Authentic, spontaneous responses",
-      email: "Formal, considered responses",
-      whatsappGood: true,
+      metric: "Insight quality",
+      whatsapp: "Authentic, spontaneous",
+      email: "Considered, filtered",
     },
   ];
 
   return (
-    <section className="py-20 px-4 bg-muted/30">
-      <div className="container mx-auto max-w-6xl">
+    <section className="py-24 px-4 bg-background">
+      <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
-            WhatsApp vs Email Research
+          <h2 className="text-h2 mb-4 text-foreground">
+            Why teams are moving beyond email surveys
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            See why leading research teams are switching to WhatsApp-powered insights
-          </p>
         </div>
 
-        <div className="bg-card rounded-xl shadow-card overflow-hidden border border-border">
+        <div className="bg-card rounded-card shadow-card overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow className="bg-muted/50">
-                <TableHead className="w-[200px] font-bold text-foreground">Comparison</TableHead>
-                <TableHead className="font-bold text-primary">
-                  <div className="flex items-center gap-2">
-                    <Check className="w-5 h-5 text-success" />
-                    WhatsApp Research
-                  </div>
+              <TableRow className="border-0">
+                <TableHead className="w-[200px] text-muted-foreground font-medium">Metric</TableHead>
+                <TableHead className="font-medium text-foreground bg-primary-muted/50">
+                  WhatsApp
                 </TableHead>
-                <TableHead className="font-bold text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <X className="w-5 h-5 text-muted-foreground" />
-                    Email Research
-                  </div>
+                <TableHead className="font-medium text-muted-foreground">
+                  Email
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -77,33 +62,21 @@ const ComparisonTable = () => {
               {comparisons.map((item, index) => (
                 <TableRow 
                   key={index} 
-                  className="hover:bg-muted/20 transition-colors"
+                  className={`border-0 ${index % 2 === 0 ? 'bg-muted/30' : 'bg-transparent'}`}
                 >
-                  <TableCell className="font-semibold text-foreground">
+                  <TableCell className="font-medium text-foreground">
                     {item.metric}
                   </TableCell>
-                  <TableCell className="text-foreground">
-                    <div className="flex items-start gap-2">
-                      <Check className="w-5 h-5 text-success mt-0.5 flex-shrink-0" />
-                      <span>{item.whatsapp}</span>
-                    </div>
+                  <TableCell className="text-foreground bg-primary-muted/30">
+                    {item.whatsapp}
                   </TableCell>
                   <TableCell className="text-muted-foreground">
-                    <div className="flex items-start gap-2">
-                      <X className="w-5 h-5 text-muted-foreground mt-0.5 flex-shrink-0" />
-                      <span>{item.email}</span>
-                    </div>
+                    {item.email}
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-        </div>
-
-        <div className="text-center mt-8">
-          <p className="text-sm text-muted-foreground">
-            Data based on thousands of research studies across African and emerging markets
-          </p>
         </div>
       </div>
     </section>

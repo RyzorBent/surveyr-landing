@@ -1,57 +1,48 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { MessageSquare, BookOpen, Users, Brain } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { MessageSquare, BookOpen, Brain, Globe } from "lucide-react";
 
 const Features = () => {
   const features = [
     {
       icon: MessageSquare,
-      title: "WhatsApp AI interviews",
-      description: "Conduct natural, conversational interviews through WhatsApp with AI-powered follow-ups and real-time insights."
+      title: "WhatsApp-first interviews",
+      description: "Natural conversations with intelligent follow-ups."
     },
     {
       icon: BookOpen,
-      title: "Digital diary studies",
-      description: "Capture authentic behaviors over time through WhatsApp diary entries with automated analysis of user journeys."
-    },
-    {
-      icon: Users,
-      title: "Smart panel management",
-      description: "Multi-channel outreach via Email, SMS, and WhatsApp with automated follow-ups and participant tracking."
+      title: "Diary studies over time",
+      description: "Capture behavior, not just opinions."
     },
     {
       icon: Brain,
-      title: "AI-powered insights",
-      description: "Automated theme extraction, sentiment analysis, and actionable recommendations from unstructured data."
+      title: "Automated insight extraction",
+      description: "Themes, sentiment, and signals — instantly."
+    },
+    {
+      icon: Globe,
+      title: "Built for emerging markets",
+      description: "High participation where email fails."
     }
   ];
 
   return (
-    <section id="features" className="py-20 px-4 bg-background scroll-mt-16">
-      <div className="container mx-auto">
-        <div className="text-center mb-12 space-y-4">
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground">
-            Higher engagement. Deeper insights. Faster results.
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            WhatsApp-powered research delivers 7x higher response rates compared to traditional email surveys, 
-            with AI analysis that turns conversations into actionable insights.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+    <section id="features" className="py-24 px-4 bg-background scroll-mt-16">
+      <div className="container mx-auto max-w-5xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {features.map((feature, index) => (
             <Card 
               key={index} 
-              className="bg-gradient-card shadow-card hover:shadow-hover transition-all duration-300 border-border"
+              className="bg-card border-0 shadow-card rounded-card hover-lift"
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <CardHeader>
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <feature.icon className="w-6 h-6 text-primary" />
+              <CardHeader className="pb-2">
+                <div className="w-10 h-10 rounded-lg bg-primary-muted flex items-center justify-center mb-4">
+                  <feature.icon className="w-5 h-5 text-primary" strokeWidth={1.5} />
                 </div>
-                <CardTitle className="text-xl">{feature.title}</CardTitle>
+                <CardTitle className="text-h3 font-medium">{feature.title}</CardTitle>
               </CardHeader>
               <CardContent>
-                <CardDescription className="text-base">{feature.description}</CardDescription>
+                <p className="text-body text-muted-foreground">{feature.description}</p>
               </CardContent>
             </Card>
           ))}

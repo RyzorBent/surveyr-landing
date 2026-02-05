@@ -1,51 +1,43 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Settings, Users, Database, Lightbulb } from "lucide-react";
-
 const HowItWorks = () => {
   const steps = [
     {
-      icon: Settings,
-      title: "Setup study",
-      description: "Define your research questions and methodology in minutes"
+      title: "Define your question",
+      description: "Start with what you want to learn about your users."
     },
     {
-      icon: Users,
-      title: "Recruit participants",
-      description: "Multi-channel outreach via Email, SMS, and WhatsApp"
+      title: "Invite participants",
+      description: "Reach people through WhatsApp, SMS, or email."
     },
     {
-      icon: Database,
-      title: "Collect data",
-      description: "Natural conversations through WhatsApp with AI follow-ups"
+      title: "Converse naturally",
+      description: "AI guides the conversation with intelligent follow-ups."
     },
     {
-      icon: Lightbulb,
-      title: "Generate insights",
-      description: "Automated analysis with AI-powered recommendations"
+      title: "Receive structured insight",
+      description: "Get themes, patterns, and actionable recommendations."
     }
   ];
 
   return (
-    <section id="how-it-works" className="py-20 px-4 bg-muted scroll-mt-16">
-      <div className="container mx-auto">
-        <h2 className="text-3xl md:text-5xl font-bold text-center mb-12 text-foreground">
-          From research question to insights in four steps
+    <section id="how-it-works" className="py-24 px-4 bg-background-alt scroll-mt-16">
+      <div className="container mx-auto max-w-2xl">
+        <h2 className="text-h2 text-center mb-16 text-foreground">
+          How it works
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div className="space-y-0">
           {steps.map((step, index) => (
-            <Card key={index} className="relative bg-card shadow-card hover:shadow-hover transition-all duration-300">
-              <CardContent className="pt-6 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                  <step.icon className="w-8 h-8 text-primary" />
-                </div>
-                <div className="absolute top-4 left-4 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">
-                  {index + 1}
-                </div>
-                <h3 className="text-xl font-semibold text-foreground">{step.title}</h3>
-                <p className="text-muted-foreground">{step.description}</p>
-              </CardContent>
-            </Card>
+            <div 
+              key={index} 
+              className="relative py-10 border-b border-border last:border-0"
+            >
+              <h3 className="text-h3 font-medium text-foreground mb-3">
+                {step.title}
+              </h3>
+              <p className="text-body text-muted-foreground">
+                {step.description}
+              </p>
+            </div>
           ))}
         </div>
       </div>
