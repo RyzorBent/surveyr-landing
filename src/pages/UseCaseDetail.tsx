@@ -134,14 +134,14 @@ const UseCaseDetail = () => {
 
   if (!useCase) {
     return (
-      <div className="min-h-screen" style={{ fontFamily: 'Roboto, sans-serif' }}>
+      <div className="min-h-screen bg-background">
         <Navigation />
         <main className="pt-24 pb-16">
           <div className="container mx-auto px-4 text-center">
-            <h1 className="text-4xl font-bold text-foreground mb-4">Use Case Not Found</h1>
-            <p className="text-muted-foreground mb-8">The use case you're looking for doesn't exist.</p>
+            <h1 className="text-h2 text-foreground mb-4">Use Case Not Found</h1>
+            <p className="text-body text-muted-foreground mb-8">The use case you're looking for doesn't exist.</p>
             <Link to="/use-cases">
-              <Button>
+              <Button className="rounded-button">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Use Cases
               </Button>
@@ -156,70 +156,99 @@ const UseCaseDetail = () => {
   const { title, Icon, description, overview, benefits, keyFeatures } = useCase;
 
   return (
-    <div className="min-h-screen" style={{ fontFamily: 'Roboto, sans-serif' }}>
+    <div className="min-h-screen bg-background">
       <Navigation />
       <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <Link to="/use-cases" className="inline-flex items-center text-primary hover:underline mb-8 animate-fade-in">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Use Cases
-          </Link>
+        {/* Hero Section */}
+        <section className="py-16 px-4 bg-background">
+          <div className="container mx-auto max-w-4xl">
+            <Link 
+              to="/use-cases" 
+              className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors text-small mb-8 animate-fade-in"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Use Cases
+            </Link>
 
-          <div className="text-center mb-12 animate-fade-in">
-            <div className="flex justify-center mb-6">
-              <div className="w-24 h-24 flex items-center justify-center">
-                <Icon className="w-24 h-24 text-primary" strokeWidth={1.5} />
+            <div className="text-center animate-fade-in-up">
+              <div className="w-20 h-20 rounded-2xl bg-primary-muted flex items-center justify-center mx-auto mb-6">
+                <Icon className="w-10 h-10 text-primary" strokeWidth={1.5} />
               </div>
+              <h1 className="text-hero-mobile md:text-hero text-foreground mb-4">{title}</h1>
+              <p className="text-body text-muted-foreground max-w-2xl mx-auto">{description}</p>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">{title}</h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">{description}</p>
           </div>
+        </section>
 
-          <div className="space-y-12">
-            <section className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              <h2 className="text-3xl font-bold text-foreground mb-4">Overview</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">{overview}</p>
-            </section>
+        {/* Overview Section */}
+        <section className="py-16 px-4 bg-background-alt">
+          <div className="container mx-auto max-w-4xl">
+            <div className="glass-card p-8 md:p-12 animate-fade-in" style={{ animationDelay: '0.1s' }}>
+              <h2 className="text-h2 text-foreground mb-6">Overview</h2>
+              <p className="text-body text-muted-foreground leading-relaxed">{overview}</p>
+            </div>
+          </div>
+        </section>
 
-            <section className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
-              <h2 className="text-3xl font-bold text-foreground mb-6">Key Benefits</h2>
-              <div className="grid md:grid-cols-2 gap-4">
-                {benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-start gap-3 p-4 rounded-lg bg-accent/50 hover:bg-accent transition-colors">
-                    <CheckCircle2 className="w-6 h-6 text-success flex-shrink-0 mt-0.5" />
-                    <p className="text-foreground">{benefit}</p>
+        {/* Benefits Section */}
+        <section className="py-16 px-4 bg-background">
+          <div className="container mx-auto max-w-4xl">
+            <h2 className="text-h2 text-foreground mb-10 text-center animate-fade-in">Key Benefits</h2>
+            <div className="grid md:grid-cols-2 gap-4">
+              {benefits.map((benefit, index) => (
+                <div 
+                  key={index} 
+                  className="flex items-start gap-4 p-5 rounded-card bg-card shadow-card hover-lift animate-fade-in"
+                  style={{ animationDelay: `${0.1 + index * 0.05}s` }}
+                >
+                  <div className="w-8 h-8 rounded-lg bg-primary-muted flex items-center justify-center flex-shrink-0">
+                    <CheckCircle2 className="w-4 h-4 text-primary" strokeWidth={2} />
                   </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
-              <h2 className="text-3xl font-bold text-foreground mb-6">Key Features</h2>
-              <div className="grid md:grid-cols-2 gap-6">
-                {keyFeatures.map((feature, index) => (
-                  <Card key={index} className="hover:shadow-hover transition-all duration-300">
-                    <CardHeader>
-                      <CardTitle className="text-xl">{feature.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground">{feature.description}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </section>
-
-            <section className="text-center mt-16 p-8 rounded-lg bg-gradient-to-r from-primary/10 to-secondary/10 animate-fade-in" style={{ animationDelay: '0.4s' }}>
-              <h2 className="text-3xl font-bold text-foreground mb-4">Ready to Get Started?</h2>
-              <p className="text-lg text-muted-foreground mb-6 max-w-2xl mx-auto">
-                Transform your {title.toLowerCase()} communication today with our WhatsApp-based platform.
-              </p>
-              <Button size="lg" className="text-lg px-8">
-                Schedule a Demo
-              </Button>
-            </section>
+                  <p className="text-body text-foreground">{benefit}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </section>
+
+        {/* Features Section */}
+        <section className="py-16 px-4 bg-background-alt">
+          <div className="container mx-auto max-w-4xl">
+            <h2 className="text-h2 text-foreground mb-10 text-center animate-fade-in">Key Features</h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              {keyFeatures.map((feature, index) => (
+                <Card 
+                  key={index} 
+                  className="bg-card border-0 shadow-card rounded-card hover-lift animate-fade-in"
+                  style={{ animationDelay: `${0.1 + index * 0.1}s` }}
+                >
+                  <CardHeader className="pb-2">
+                    <div className="w-10 h-10 rounded-lg bg-primary-muted flex items-center justify-center mb-4">
+                      <span className="text-primary font-semibold text-small">0{index + 1}</span>
+                    </div>
+                    <CardTitle className="text-h3 font-medium">{feature.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-body text-muted-foreground">{feature.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-20 px-4 bg-gradient-to-b from-primary-muted to-background">
+          <div className="container mx-auto max-w-2xl text-center animate-fade-in">
+            <h2 className="text-h2 text-foreground mb-4">Ready to Get Started?</h2>
+            <p className="text-body text-muted-foreground mb-8 max-w-lg mx-auto">
+              Transform your {title.toLowerCase()} communication today with our WhatsApp-based platform.
+            </p>
+            <Button size="lg" className="rounded-button px-8">
+              Schedule a Demo
+            </Button>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>
