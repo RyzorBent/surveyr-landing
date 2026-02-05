@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [containerHeight, setContainerHeight] = useState<number>(0);
+  const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const testimonials = [
     {
@@ -22,6 +24,26 @@ const Testimonials = () => {
       role: "Research Director, Market Insights Ltd"
     }
   ];
+
+  // Calculate max height from all testimonials on mount and resize
+  useEffect(() => {
+    const calculateMaxHeight = () => {
+      const heights = contentRefs.current.map(ref => ref?.scrollHeight || 0);
+      const maxHeight = Math.max(...heights, 200); // Minimum 200px
+      setContainerHeight(maxHeight);
+    };
+
+    // Initial calculation after render
+    const timer = setTimeout(calculateMaxHeight, 100);
+    
+    // Recalculate on resize
+    window.addEventListener('resize', calculateMaxHeight);
+    
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', calculateMaxHeight);
+    };
+  }, []);
 
   const goToNext = () => {
     if (isAnimating) return;
@@ -45,8 +67,6 @@ const Testimonials = () => {
     return () => clearInterval(interval);
   }, [testimonials.length]);
 
-  const testimonial = testimonials[currentIndex];
-
   return (
     <section className="py-24 px-4 bg-background">
       <div className="container mx-auto max-w-4xl">
@@ -58,7 +78,7 @@ const Testimonials = () => {
           {/* Navigation Arrows */}
           <button
             onClick={goToPrev}
-            className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 hover:bg-background flex items-center justify-center text-foreground/60 hover:text-foreground transition-all duration-200 shadow-soft"
+            className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 hover:bg-background flex items-center justify-center text-foreground/60 hover:text-foreground transition-all duration-200 shadow-soft z-10"
             aria-label="Previous testimonial"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -66,28 +86,50 @@ const Testimonials = () => {
 
           <button
             onClick={goToNext}
-            className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 hover:bg-background flex items-center justify-center text-foreground/60 hover:text-foreground transition-all duration-200 shadow-soft"
+            className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 hover:bg-background flex items-center justify-center text-foreground/60 hover:text-foreground transition-all duration-200 shadow-soft z-10"
             aria-label="Next testimonial"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
 
-          {/* Testimonial Content */}
-          <div className="text-center px-8 md:px-16">
+          {/* Fixed Height Container */}
+          <div 
+            className="relative overflow-hidden px-8 md:px-16"
+            style={{ minHeight: containerHeight > 0 ? `${containerHeight}px` : '200px' }}
+          >
+            {/* Hidden measurement divs for calculating max height */}
+            <div className="absolute opacity-0 pointer-events-none" aria-hidden="true">
+              {testimonials.map((testimonial, index) => (
+                <div
+                  key={`measure-${index}`}
+                  ref={(el) => (contentRefs.current[index] = el)}
+                  className="text-center"
+                >
+                  <blockquote className="text-h3 font-normal leading-relaxed mb-8 line-clamp-4">
+                    "{testimonial.quote}"
+                  </blockquote>
+                  <div>
+                    <p className="font-medium text-body">{testimonial.author}</p>
+                    <p className="text-small">{testimonial.role}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Visible testimonial with animation */}
             <div 
-              key={currentIndex}
-              className={`transition-all duration-400 ${
+              className={`text-center transition-all duration-400 ease-out ${
                 isAnimating 
-                  ? "opacity-0 translate-y-2" 
+                  ? "opacity-0 translate-y-3" 
                   : "opacity-100 translate-y-0"
               }`}
             >
-              <blockquote className="text-h3 font-normal text-foreground leading-relaxed mb-8">
-                "{testimonial.quote}"
+              <blockquote className="text-h3 font-normal text-foreground leading-relaxed mb-8 line-clamp-4">
+                "{testimonials[currentIndex].quote}"
               </blockquote>
               <div className="text-muted-foreground">
-                <p className="font-medium text-foreground text-body">{testimonial.author}</p>
-                <p className="text-small">{testimonial.role}</p>
+                <p className="font-medium text-foreground text-body">{testimonials[currentIndex].author}</p>
+                <p className="text-small">{testimonials[currentIndex].role}</p>
               </div>
             </div>
           </div>
@@ -103,12 +145,13 @@ const Testimonials = () => {
                     setCurrentIndex(index);
                   }
                 }}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                className={`h-2 rounded-full transition-all duration-300 ${
                   index === currentIndex 
                     ? "bg-primary w-6" 
-                    : "bg-foreground/20 hover:bg-foreground/40"
+                    : "bg-foreground/20 hover:bg-foreground/40 w-2"
                 }`}
                 aria-label={`Go to testimonial ${index + 1}`}
+                aria-current={index === currentIndex ? "true" : undefined}
               />
             ))}
           </div>
