@@ -85,7 +85,7 @@ const Blogs = () => {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen" style={{ fontFamily: 'Roboto, sans-serif' }}>
       <Navigation />
       <main className="pt-24 pb-16">
         <div className="container mx-auto px-4">
