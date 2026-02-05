@@ -131,7 +131,7 @@ const BlogDetail = () => {
 
   if (!blog) {
     return (
-      <div className="min-h-screen" style={{ fontFamily: 'Roboto, sans-serif' }}>
+      <div className="min-h-screen">
         <Navigation />
         <main className="pt-24 pb-16">
           <div className="container mx-auto px-4 text-center">
@@ -151,7 +151,7 @@ const BlogDetail = () => {
   }
 
   return (
-    <div className="min-h-screen" style={{ fontFamily: 'Roboto, sans-serif' }}>
+    <div className="min-h-screen">
       <Navigation />
       <main className="pt-24 pb-16">
         <article className="container mx-auto px-4 max-w-4xl">
