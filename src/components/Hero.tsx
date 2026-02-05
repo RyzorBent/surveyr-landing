@@ -101,7 +101,7 @@ const Hero = () => {
               </div>
 
               {/* Floating stats card */}
-              <div className="absolute -top-[23px] -right-4 glass-card p-4 shadow-hover">
+              <div className="absolute -top-[37px] -right-4 glass-card p-4 shadow-hover">
                 <p className="text-small font-medium text-foreground">Response rate</p>
                 <p className="text-h3 text-primary mt-1">89%</p>
               </div>
