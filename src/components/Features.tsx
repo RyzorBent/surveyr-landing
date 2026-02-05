@@ -30,7 +30,7 @@ const Features = () => {
       <div className="container mx-auto max-w-5xl">
         <div className="text-center mb-16">
           <h2 className="text-h2 text-foreground">
-            What makes ResearchAI different
+            What makes Surveyr different
           </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
