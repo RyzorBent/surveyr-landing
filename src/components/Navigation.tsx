@@ -70,7 +70,7 @@ const Navigation = () => {
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
             <Link 
-              to="/sign-in" 
+              to="/signin" 
               className="text-primary-foreground/80 hover:text-primary-foreground transition-colors text-[15px]"
             >
               Sign in
